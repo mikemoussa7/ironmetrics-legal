@@ -169,7 +169,7 @@
     <h1>Privacy Policy</h1>
     <div class="dates">
       <strong>Effective date:</strong> May 19, 2026<br>
-      <strong>Last updated:</strong> October 6, 2026
+      <strong>Last updated:</strong> December 27, 2026
     </div>
 
     <h2>1. Who we are</h2>
@@ -190,7 +190,7 @@
     <h3>Information collected automatically</h3>
     <ul>
       <li><strong>Diagnostic and crash data</strong> — when the App hits an error, it sends a report (stack trace, device model, OS version, App version) to our error-monitoring provider so we can fix bugs. Crash reports do <strong>not</strong> include your email, workout content, or any other directly identifying information.</li>
-      <li><strong>Bot-protection signals</strong> — when you create an account, sign in with a password, confirm or change your password, or ask for an account email (a password reset or a new confirmation link), the App runs an hCaptcha check. hCaptcha processes your IP address and device and interaction signals to tell people apart from automated abuse.</li>
+      <li><strong>Bot-protection signals</strong> — when you create an account, sign in with a password, confirm or change your password, or ask for an account email (a password reset or a new confirmation link), the App runs a security check from Cloudflare Turnstile, hCaptcha, or both, depending on your App version. Turnstile processes technical signals such as your IP address, details of the browser component that runs the check, and how your device sets up its secure connection (its TLS fingerprint). hCaptcha processes your IP address and device and interaction signals. Both use them to tell people apart from automated abuse. Cloudflare also uses Turnstile's signals to improve its bot detection, as described in its <a href="https://www.cloudflare.com/turnstile-privacy-policy/">Turnstile Privacy Addendum</a>.</li>
       <li><strong>Authentication metadata</strong> — when you sign in, our authentication provider records the timestamp of the session and a hashed session token on your device so you stay signed in.</li>
     </ul>
 
@@ -264,6 +264,11 @@
           <td>United States</td>
         </tr>
         <tr>
+          <td>Cloudflare, Inc. (Turnstile)</td>
+          <td>Bot protection on sign-up, sign-in and account emails</td>
+          <td>United States and European Economic Area</td>
+        </tr>
+        <tr>
           <td>Intuition Machines, Inc. (hCaptcha)</td>
           <td>Bot protection on sign-up, sign-in and account emails</td>
           <td>United States</td>
@@ -280,7 +285,7 @@
         </tr>
       </tbody>
     </table>
-    <p>These providers process data only on our instructions and under their own privacy and security commitments.</p>
+    <p>These providers process data only on our instructions and under their own privacy and security commitments, with one exception: Cloudflare also uses Turnstile's signals to improve its bot detection, and is itself responsible for that use.</p>
 
     <h2>7. Data retention</h2>
     <ul>
