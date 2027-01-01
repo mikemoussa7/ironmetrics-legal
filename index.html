@@ -48,6 +48,11 @@
       html {
         scroll-behavior: smooth;
       }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
       body {
         background: var(--bg);
         color: var(--text);
@@ -171,6 +176,23 @@
         font-size: 14px;
         margin-top: 16px;
       }
+      .ios-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 44px;
+        margin-top: 8px;
+        color: var(--muted);
+        font-size: 16px;
+      }
+      .ios-link span {
+        color: var(--text);
+        font-weight: 600;
+        text-decoration: underline;
+        text-decoration-color: var(--orange);
+        text-decoration-thickness: 2px;
+        text-underline-offset: 4px;
+      }
       .phone {
         justify-self: center;
         max-width: 300px;
@@ -275,6 +297,8 @@
 
       /* WAITLIST */
       .waitlist {
+        /* keeps the heading clear of the 68px sticky nav when #iphone is opened */
+        scroll-margin-top: 68px;
         text-align: center;
         background: radial-gradient(
           700px 300px at 50% 0%,
@@ -382,6 +406,15 @@
           order: -1;
           max-width: 240px;
         }
+        /* sits in the hero's empty top padding, so it is on the first screen and moves nothing */
+        .ios-link {
+          position: absolute;
+          top: 14px;
+          left: 50%;
+          transform: translateX(-50%);
+          margin-top: 0;
+          white-space: nowrap;
+        }
         footer .wrap {
           flex-direction: column;
           text-align: center;
@@ -487,6 +520,7 @@
             </a>
           </div>
           <p class="micro">Android · 14-day free trial · built by lifters, for lifters</p>
+          <a class="ios-link" href="#iphone">On iPhone? <span>Join the waitlist</span></a>
         </div>
         <img
           class="phone"
@@ -583,7 +617,7 @@
     </section>
 
     <!-- iOS WAITLIST -->
-    <section class="waitlist">
+    <section class="waitlist" id="iphone">
       <div class="wrap">
         <span class="eyebrow">Coming to iPhone</span>
         <h2>On Android today. iOS is next.</h2>
